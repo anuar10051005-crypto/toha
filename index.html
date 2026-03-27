@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тоха, кешірші өтініш</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffb6c1; /* Розовый фон */
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Более "милый" шрифт */
+            text-align: center;
+            overflow: hidden; /* Чтобы не появлялась прокрутка при росте кнопки */
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.5); /* Полупрозрачный белый фон для текста */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+        }
+
+        img {
+            max-width: 200px;
+            height: auto;
+            border: 8px solid white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #8b0000;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 100px; /* Чтобы кнопки не прыгали при изменении */
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px; /* Округлые кнопки */
+            cursor: pointer;
+            transition: all 0.2s ease-in-out; /* Плавная анимация изменения размера */
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:active {
+            transform: scale(0.95); /* Эффект нажатия */
+        }
+
+        #yesBtn {
+            background-color: #28a745; /* Зеленый */
+            color: white;
+            z-index: 10; /* Кнопка "Да" всегда сверху */
+        }
+
+        #noBtn {
+            background-color: #dc3545; /* Красный */
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="photo.png" alt="Кешірім сұраймын">
+        
+        <h1>Тоха, кешірші өтініш</h1>
+        <p>Кешіресің ба?</p>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Кешіремін</button>
+            <button id="noBtn" onclick="shrinkNo()">Кешірмеймін</button>
+        </div>
+    </div>
+
+    <script>
+        // Начальные размеры для кнопок
+        let yesFontSize = 18;
+        let yesPaddingH = 15;
+        let yesPaddingW = 30;
+
+        let noFontSize = 18;
+        let noPaddingH = 15;
+        let noPaddingW = 30;
+
+        // Функция, которая срабатывает при нажатии "Не прощу"
+        function shrinkNo() {
+            // 1. Уменьшаем кнопку "Кешірмеймін"
+            noFontSize -= 2; // Уменьшаем шрифт на 2px
+            noPaddingH -= 1; // Слегка уменьшаем отступы
+            noPaddingW -= 2;
+
+            // Если кнопка стала совсем маленькой, мы её скрываем
+            if (noFontSize < 6) {
+                document.getElementById('noBtn').style.display = 'none';
+            } else {
+                // Применяем новые стили к кнопке "Нет"
+                const noBtn = document.getElementById('noBtn');
+                noBtn.style.fontSize = noFontSize + "px";
+                noBtn.style.padding = noPaddingH + "px " + noPaddingW + "px";
+            }
+
+            // 2. Увеличиваем кнопку "Кешіремін" (делаем намек жирнее)
+            yesFontSize += 10; // Сильно увеличиваем шрифт
+            yesPaddingH += 8;  // Сильно увеличиваем отступы
+            yesPaddingW += 15;
+
+            // Применяем новые стили к кнопке "Да"
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.style.fontSize = yesFontSize + "px";
+            yesBtn.style.padding = yesPaddingH + "px " + yesPaddingW + "px";
+
+            // Логика для того, чтобы кнопка "Да" начала перекрывать всё
+            if (yesFontSize > 60) {
+                yesBtn.style.position = "fixed";
+                yesBtn.style.top = "50%";
+                yesBtn.style.left = "50%";
+                yesBtn.style.transform = "translate(-50%, -50%)";
+                yesBtn.style.width = "90vw"; // Почти вся ширина экрана
+                yesBtn.style.height = "90vh"; // Почти вся высота экрана
+                yesBtn.style.display = "flex";
+                yesBtn.style.alignItems = "center";
+                yesBtn.style.justifyContent = "center";
+                yesBtn.style.borderRadius = "20px";
+            }
+        }
+
+        // Функция, которая срабатывает при нажатии "Прощу"
+        function celebrate() {
+            // Убираем старый контент
+            document.body.innerHTML = '';
+            
+            // Создаем новый контент (победный)
+            const resultHtml = `
+                <div style="background-color: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                    <h1 style="font-size: 60px; color: #e91e63; margin: 0;">Рахмет! ❤️</h1>
+                    <p style="font-size: 30px; color: #333; margin-top: 20px;">Енді бәрі жақсы болады!</p>
+                </div>
+            `;
+            
+            // Вставляем и меняем фон
+            document.body.innerHTML = resultHtml;
+            document.body.style.backgroundColor = "#ff69b4"; // Более яркий розовый
+        }
+    </script>
+
+</body>
+</html>
